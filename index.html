@@ -104,30 +104,77 @@
             box-shadow: none;
         }
 
-        .nav-dots {
+        /* --- Modern Top Navbar (Glass & Pill UI) --- */
+        .top-navbar {
             position: fixed;
-            right: 2rem;
-            top: 50%;
-            transform: translateY(-50%);
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-            z-index: 50;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 0.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            width: max-content;
+            max-width: 95vw;
+            overflow-x: auto;
         }
-        .nav-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #cbd5e1;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
-            border: 2px solid transparent;
+
+        .nav-pill {
+            padding: 0.6rem 1.2rem;
+            border-radius: 9999px;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: normal;
+            color: #64748b;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid transparent;
         }
-        .nav-dot.active {
-            background: var(--primary);
-            transform: scale(1.4);
-            border-color: rgba(37, 99, 235, 0.3);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+
+        .nav-pill:hover {
+            background: rgba(255, 255, 255, 0.9);
+            color: #334155;
+            transform: translateY(-2px);
+        }
+
+        /* Glass Active Colors */
+        .nav-pill.active[data-color="red"] {
+            background: rgba(239, 68, 68, 0.15);
+            color: #b91c1c;
+            border-color: rgba(239, 68, 68, 0.3);
+            box-shadow: 0 4px 15px -3px rgba(239, 68, 68, 0.2);
+        }
+
+        .nav-pill.active[data-color="orange"] {
+            background: rgba(249, 115, 22, 0.15);
+            color: #c2410c;
+            border-color: rgba(249, 115, 22, 0.3);
+            box-shadow: 0 4px 15px -3px rgba(249, 115, 22, 0.2);
+        }
+
+        .nav-pill.active[data-color="green"] {
+            background: rgba(16, 185, 129, 0.15);
+            color: #047857;
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 4px 15px -3px rgba(16, 185, 129, 0.2);
+        }
+
+        .nav-pill.active[data-color="blue"] {
+            background: rgba(59, 130, 246, 0.15);
+            color: #1d4ed8;
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 4px 15px -3px rgba(59, 130, 246, 0.2);
         }
 
         .blob {
@@ -203,7 +250,8 @@
 
         @media (max-width: 768px) {
             .slide-card { padding: 2rem; border-radius: 24px; }
-            .nav-dots { display: none; }
+            .top-navbar { justify-content: flex-start; border-radius: 20px; padding: 0.5rem; bottom: 1rem; top: auto; width: 90vw; }
+            .nav-pill { padding: 0.5rem 0.8rem; font-size: 0.85rem; }
             .slide-container { padding: 2rem 1rem; }
             .modal-content { padding: 1.5rem; }
         }
@@ -216,17 +264,26 @@
         <div class="blob w-96 h-96 bg-indigo-300 rounded-full bottom-[-10%] right-[-10%]" style="animation-delay: -5s;"></div>
     </div>
 
-    <!-- API Key Button (Top Right) -->
-    <button onclick="openApiModal()" class="fixed top-6 right-6 z-40 bg-white/80 backdrop-blur-md border border-gray-200 text-blue-700 px-4 py-2 rounded-full shadow-sm hover:shadow-md hover:bg-white transition-all flex items-center gap-2 font-bold text-sm">
+    <!-- API Key Button -->
+    <button onclick="openApiModal()" class="fixed bottom-20 md:bottom-6 right-6 z-40 bg-white/80 backdrop-blur-md border border-gray-200 text-blue-700 px-4 py-2 rounded-full shadow-lg hover:shadow-xl hover:bg-white transition-all flex items-center gap-2 font-bold text-sm">
         <i class="fa-solid fa-key"></i> <span id="api-status-text">កំណត់ API Key</span>
     </button>
 
-    <div class="nav-dots hidden md:flex">
-        <a href="#intro" class="nav-dot active" title="ទំព័រដើម"></a>
-        <a href="#analysis" class="nav-dot" title="វិភាគព័ត៌មាន"></a>
-        <a href="#result" class="nav-dot" id="dot-result" style="display:none;" title="លទ្ធផលវិភាគ"></a>
-        <a href="#quiz" class="nav-dot" title="វិញ្ញាសាអនុវត្តន៍"></a>
-    </div>
+    <!-- Modern Top Navbar -->
+    <nav class="top-navbar">
+        <a href="#intro" class="nav-pill active" data-color="red">
+            <i class="fa-solid fa-house"></i> ត្រឡប់ទៅទំព័រដើម
+        </a>
+        <a href="#analysis" class="nav-pill" data-color="orange">
+            <i class="fa-solid fa-chalkboard-user"></i> សួរស្ដី លោកគ្រូ
+        </a>
+        <a href="#quiz" class="nav-pill" data-color="green">
+            <i class="fa-solid fa-layer-group"></i> រៀបចំលំហាត់បណ្ណាល័យវិញ្ញាសា
+        </a>
+        <a href="#grading" class="nav-pill" data-color="blue">
+            <i class="fa-solid fa-check-double"></i> ការកែដោយស្វ័យប្រវត្តិ
+        </a>
+    </nav>
 
     <section id="intro" class="slide-container">
         <div class="slide-card text-center flex flex-col items-center justify-center">
@@ -273,6 +330,7 @@
         </div>
     </section>
 
+    <!-- លទ្ធផល AI និង ផ្ទាំងចំណាំ នឹងលោតចេញមកទីនេះ -->
     <section id="result" class="slide-container" style="display: none;">
         <div class="slide-card" id="result-card">
             <h2 class="text-3xl text-green-700 mb-6 heading-font flex items-center gap-3 border-b border-gray-200 pb-4">
@@ -286,7 +344,39 @@
             </div>
             
             <!-- AI Output -->
-            <div id="ai-output" class="hidden text-gray-800 bg-white/60 p-6 rounded-2xl border border-white whitespace-pre-wrap leading-relaxed text-[1.1rem] shadow-sm mb-8"></div>
+            <div id="ai-output" class="hidden text-gray-800 bg-white/60 p-6 rounded-2xl border border-white whitespace-pre-wrap leading-relaxed text-[1.1rem] shadow-sm mb-6"></div>
+
+            <!-- ផ្នែកចំណាំសំខាន់ (Important Note) -->
+            <div id="important-note" class="hidden bg-gradient-to-r from-orange-50 to-amber-50 border-l-4 border-orange-500 p-6 rounded-r-2xl shadow-sm mb-8 relative overflow-hidden">
+                <div class="absolute -right-4 -top-4 opacity-10">
+                    <i class="fa-solid fa-triangle-exclamation text-8xl text-orange-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-orange-800 mb-4 heading-font flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-yellow-500 animate-pulse"></i> ចំណាំសំខាន់មុនពេលយកទិន្នន័យទៅប្រើប្រាស់៖
+                </h3>
+                <ul class="space-y-4 text-gray-700 text-[0.95rem] relative z-10">
+                    <li class="flex items-start gap-3">
+                        <span class="text-xl mt-0.5">🤖</span>
+                        <p><strong>ដែនកំណត់របស់ AI៖</strong> លទ្ធផលវិភាគ និងការកែសម្រួលទាំងនេះត្រូវបានបង្កើតឡើងដោយប្រព័ន្ធបញ្ញាសិប្បនិម្មិត (AI) ដែលវាអាចមានកំហុសឆ្គង ឬមិនត្រឹមត្រូវ ១០០% គ្រប់ទិដ្ឋភាពទាំងអស់នោះទេ។</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-xl mt-0.5">🧠</span>
+                        <p><strong>ការវិភាគដោយវិចារណញាណ៖</strong> សូមលោកអ្នកប្រើប្រាស់ការគិតពិចារណា និងការវិភាគផ្ទាល់ខ្លួនបន្ថែម ដើម្បីផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវឡើងវិញ ជាពិសេសចំពោះទិន្នន័យផ្លូវការ ទិន្នន័យច្បាប់ ព័ត៌មានវិទ្យាសាស្រ្ត ឬព័ត៌មានដែលមានភាពរសើបខ្លាំង។</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-xl mt-0.5">🔍</span>
+                        <p><strong>ការត្រួតពិនិត្យឡើងវិញ៖</strong> ក្នុងករណី "កែសម្រួលអត្ថបទ" ប្រព័ន្ធអាចនឹងផ្លាស់ប្តូរវោហារស័ព្ទ ឬរចនាសម្ព័ន្ធប្រយោគដែលអាចធ្វើឲ្យប្រែប្រួលអត្ថន័យដើមបន្តិចបន្តួច។ សូមអាន និងត្រួតពិនិត្យយ៉ាងហ្មត់ចត់មុននឹងយកទៅបោះពុម្ព (Print) ឬចែករំលែកបន្ត (Share)។</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-xl mt-0.5">🛡️</span>
+                        <p><strong>ការទទួលខុសត្រូវ៖</strong> ប្រព័ន្ធនេះគ្រាន់តែជា "ជំនួយការ" ក្នុងការជួយសម្រួលការងាររបស់អ្នកប៉ុណ្ណោះ។ អ្នកជាអ្នកទទួលខុសត្រូវទាំងស្រុងចំពោះរាល់ការសម្រេចចិត្តយកលទ្ធផលទាំងនេះទៅប្រើប្រាស់ជាផ្លូវការណាមួយ។</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-xl mt-0.5">🔒</span>
+                        <p><strong>សុវត្ថិភាពទិន្នន័យ & ការទទួលខុសត្រូវ (Privacy)៖</strong> រាល់អត្ថបទដែលអ្នកបានបញ្ចូលនឹងត្រូវបានបញ្ជូនទៅកាន់ម៉ាស៊ីន AI (Google Gemini) ដើម្បីវិភាគ។ សូមកុំបញ្ចូលទិន្នន័យសម្ងាត់ ឯកសារផ្ទៃក្នុងស្ថាប័ន ឬព័ត៌មានឯកជនខ្លាំង (ដូចជា លេខកាតធនាគារ អត្តសញ្ញាណប័ណ្ណ ឬលេខសម្ងាត់)។ អ្នកជាអ្នកទទួលខុសត្រូវទាំងស្រុងលើការការពារឯកជនភាពនៃទិន្នន័យរបស់អ្នកមុនពេលបញ្ចូលមកកាន់ប្រព័ន្ធ។</p>
+                    </li>
+                </ul>
+            </div>
 
             <!-- Export Buttons -->
             <div id="export-buttons" class="hidden flex flex-wrap gap-4 border-t border-gray-200 pt-6 justify-center">
@@ -340,6 +430,29 @@
         </div>
     </section>
 
+    <!-- Section: ការកែដោយស្វ័យប្រវត្តិ -->
+    <section id="grading" class="slide-container">
+        <div class="slide-card text-center">
+            <h2 class="text-3xl text-blue-800 mb-6 heading-font flex items-center justify-center gap-3 border-b border-gray-200 pb-4">
+                <i class="fa-solid fa-check-double text-blue-600"></i> ការកែដោយស្វ័យប្រវត្តិ
+            </h2>
+            <div class="bg-blue-50/50 p-8 rounded-2xl border border-blue-100 mb-6 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-100 to-indigo-100 opacity-50"></div>
+                <div class="relative z-10">
+                    <i class="fa-solid fa-file-invoice text-6xl text-blue-400 mb-6 drop-shadow-md"></i>
+                    <h3 class="text-2xl font-bold text-blue-900 mb-4 heading-font">ប្រព័ន្ធអត្រាកំណែស្វ័យប្រវត្តិ</h3>
+                    <p class="text-gray-700 mb-8 max-w-lg mx-auto text-lg">
+                        បញ្ចួលឯកសារចម្លើយរបស់សិស្សនៅទីនេះ ប្រព័ន្ធ AI នឹងធ្វើការកែ និងដាក់ពិន្ទុដោយស្វ័យប្រវត្តិ 
+                        ផ្អែកលើអត្រាកំណែដែលលោកគ្រូអ្នកគ្រូបានកំណត់ទុក។
+                    </p>
+                    <button class="bg-white text-blue-700 border-2 border-blue-200 hover:border-blue-400 hover:bg-blue-50 px-8 py-3.5 font-bold rounded-2xl transition-all shadow-sm heading-font text-lg inline-flex items-center gap-3">
+                        <i class="fa-solid fa-cloud-arrow-up text-xl"></i> បញ្ចូលឯកសារចម្លើយ (PDF/Word)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- API Key Modal -->
     <div id="api-modal" class="modal-overlay">
         <div class="modal-content">
@@ -388,9 +501,9 @@
                 setTimeout(openApiModal, 1000);
             }
 
-            // Observer for Slide Animations
+            // Observer for Slide Animations (Updated for Navbar)
             const cards = document.querySelectorAll('.slide-card');
-            const dots = document.querySelectorAll('.nav-dot');
+            const navPills = document.querySelectorAll('.nav-pill');
 
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -398,8 +511,15 @@
                         entry.target.classList.add('visible');
                         
                         const id = entry.target.parentElement.id;
-                        dots.forEach(dot => {
-                            dot.classList.toggle('active', dot.getAttribute('href') === '#' + id);
+                        // Map result section back to analysis tab
+                        const activeId = id === 'result' ? 'analysis' : id;
+
+                        navPills.forEach(pill => {
+                            if (pill.getAttribute('href') === '#' + activeId) {
+                                pill.classList.add('active');
+                            } else {
+                                pill.classList.remove('active');
+                            }
                         });
                     }
                 });
@@ -466,9 +586,7 @@
 
             // Show and Scroll to Result Slide
             const resultSlide = document.getElementById('result');
-            const resultDot = document.getElementById('dot-result');
             resultSlide.style.display = 'flex';
-            resultDot.style.display = 'block';
             
             setTimeout(() => {
                 resultSlide.scrollIntoView({ behavior: 'smooth' });
@@ -477,6 +595,7 @@
             // Update UI to Loading State
             document.getElementById('loading-spinner').classList.remove('hidden');
             document.getElementById('ai-output').classList.add('hidden');
+            document.getElementById('important-note').classList.add('hidden');
             document.getElementById('export-buttons').classList.add('hidden');
             document.getElementById('btn-analyze').disabled = true;
             document.getElementById('btn-paraphrase').disabled = true;
@@ -523,6 +642,7 @@
             // Restore UI
             document.getElementById('loading-spinner').classList.add('hidden');
             document.getElementById('ai-output').classList.remove('hidden');
+            document.getElementById('important-note').classList.remove('hidden');
             document.getElementById('export-buttons').classList.remove('hidden');
             document.getElementById('btn-analyze').disabled = false;
             document.getElementById('btn-paraphrase').disabled = false;
